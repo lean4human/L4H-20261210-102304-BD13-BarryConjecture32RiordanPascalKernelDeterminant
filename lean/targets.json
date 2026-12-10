@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-102304-BD13-BarryConjecture32RiordanPascalKernelDeterminant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T_{j,k}$ be the integer entry in row $j$ and column $k$ of the Riordan array $M^{(2)}(1,1)$. In terms of formal power series,\n$$\ng(x)=\\frac{1}{1-x},\\qquad f(x)=\\frac{x(1+x)}{(1-x)^2},\\qquad\nT_{j,k}=[x^j]\\bigl(g(x)f(x)^k\\bigr).\n$$\nWrite $P_j(x)=\\sum_{k=0}^j T_{j,k}x^k$. For each integer $n\\ge 0$, let $M_n=(T_{i,k})_{0\\le i,k\\le n}$ be the leading $(n+1)\\times(n+1)$ block. Define the matrix $\\widetilde D_n$ of the same size by\n$$\n(\\widetilde D_n)_{i,k}\n=[x^i y^k]\\sum_{j=0}^{n} P_j(x)P_j(y)\n\\qquad (0\\le i,k\\le n).\n$$\nShow that for every integer $n\\ge 0$,\n$$\n\\widetilde D_n=M_n^{\\mathsf T}M_n\n\\qquad\\text{and}\\qquad\n\\det(\\widetilde D_n)=1.\n$$",
+          "title": "Barry’s Conjecture 32 on the Riordan–Pascal Kernel Determinant",
+          "value": "The identity expresses the coefficient matrix of the row-polynomial kernel as a Gram matrix and gives its determinant at every truncation size."
+        },
+        "zh": {
+          "statement": "设 $T_{j,k}$ 是 Riordan 阵列 $M^{(2)}(1,1)$ 的第 $j$ 行、第 $k$ 列的整数元素。用形式幂级数表示为\n$$\ng(x)=\\frac{1}{1-x},\\qquad f(x)=\\frac{x(1+x)}{(1-x)^2},\\qquad\nT_{j,k}=[x^j]\\bigl(g(x)f(x)^k\\bigr).\n$$\n记 $P_j(x)=\\sum_{k=0}^j T_{j,k}x^k$。对每个非负整数 $n$，取 $M_n=(T_{i,k})_{0\\le i,k\\le n}$ 为阵列左上角的 $(n+1)\\times(n+1)$ 子矩阵。定义同样大小的矩阵 $\\widetilde D_n$，其元素为\n$$\n(\\widetilde D_n)_{i,k}\n=[x^i y^k]\\sum_{j=0}^{n} P_j(x)P_j(y)\n\\qquad (0\\le i,k\\le n).\n$$\n证明对每个非负整数 $n$，均有\n$$\n\\widetilde D_n=M_n^{\\mathsf T}M_n\n\\qquad\\text{且}\\qquad\n\\det(\\widetilde D_n)=1.\n$$",
+          "title": "Barry 关于 Riordan–帕斯卡核矩阵行列式的猜想 32",
+          "value": "该恒等式将行多项式核的系数矩阵写成 Gram 矩阵，并给出每个截断阶数的行列式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Barry"
+        ],
+        "locator": "§6, Conjecture 32, printed and PDF p. 20. The last paragraph of p. 19 specifies m = 2 and a = b = 1 and gives the sum with index j.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry proposed both assertions in Conjecture 32. The cited TrureTuring declaration proves both for every nonnegative n, at m = 2 and a = b = 1.\n\nPaul Barry 在猜想 32 中提出两项结论。所引 TrureTuring 声明在 m = 2、a = b = 1 时证明了两项结论，涵盖每个非负整数 n。",
+        "revision": "200d69c33a12054f40967898136cd191bd905299",
+        "sha256": "f435c948b7e757c7ab4d21621f61c624e61e718903df9c6441a72876bf5e278a"
+      },
+      "state": "preparing",
+      "target_digest": "ea1a3dd42ce18b3b4927afc332f22ca2d6cdeb38460762fab839668f65862681"
+    }
+  }
 }
