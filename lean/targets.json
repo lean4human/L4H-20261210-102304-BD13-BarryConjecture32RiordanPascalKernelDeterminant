@@ -24,6 +24,30 @@
           "value": "该恒等式将行多项式核的系数矩阵写成 Gram 矩阵，并给出每个截断阶数的行列式。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 the sole row polynomial is one, and both the block and kernel have shape one by one with entry one. Every finite range includes its terminal index.",
+        "correspondence": {
+          "conclusion": "At every nonnegative truncation index, the kernel is the transpose of the leading Riordan block times that block and its determinant is one.",
+          "correspondence": "Lean uses zero-based natural indices, integer coefficients, the same finite sums and successive coefficient maps for x and y. The p. 19 display fixes the bound summation index and specializes the a and b written on p. 20.",
+          "definitions": "The generalized Pascal Riordan pair is defined on p. 1 and its column coefficient rule on p. 3. The polynomials, coefficient kernel and leading block come from pp. 19–20.",
+          "hypotheses": "The parameters m = 2 and a = b = 1 are fixed. Indices start at zero, the coefficients are integers, and the two indeterminates in the generating function are independent.",
+          "reviewer": "site-review-KWv5EpT8WybISRsDrksungvopcHXr3M6dxCBon-pgtk",
+          "scope": "Both assertions of Conjecture 32 are in the target. The preceding Conjecture 31 is the separately located determinant question for the Christoffel–Darboux quotient matrix.",
+          "source_statement": "Conjecture 32 in Barry §6, p. 20, gives a Gram product and states the determinant value. The lead-in at the end of p. 19 gives the kernel sum and its fixed parameters."
+        },
+        "dependencies": "The target imports Mathlib power series inverse, well-known power series and matrix block modules. The definitions use formal coefficient extraction, polynomial maps and integer matrix operations.",
+        "domains": "Natural row and column indices, integer formal power series and polynomials, and integer matrices with each finite axis indexed by Fin (n + 1).",
+        "evidence": {
+          "audit_sha256": "87e044333d070b1ab84bcee2196b61ac23b9d2523e4c38eacc7bf42c17f4166a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "be03a074240894dffccba9d25ac4af94f803cb80f5ba918b3d8bbf22e159d5e7"
+        },
+        "nonvacuity": "The denominator has unit constant term and both matrix definitions give concrete entries at every size. The two conclusions are universally quantified without an implication premise.",
+        "preparer": "site-publication-200d69c33a12054f40967898136cd191bd905299",
+        "reviewer": "site-review-KWv5EpT8WybISRsDrksungvopcHXr3M6dxCBon-pgtk",
+        "source_sha256": "f435c948b7e757c7ab4d21621f61c624e61e718903df9c6441a72876bf5e278a",
+        "target_digest": "ea1a3dd42ce18b3b4927afc332f22ca2d6cdeb38460762fab839668f65862681"
+      },
       "source": {
         "authors": [
           "Paul Barry"
@@ -34,7 +58,7 @@
         "revision": "200d69c33a12054f40967898136cd191bd905299",
         "sha256": "f435c948b7e757c7ab4d21621f61c624e61e718903df9c6441a72876bf5e278a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea1a3dd42ce18b3b4927afc332f22ca2d6cdeb38460762fab839668f65862681"
     }
   }

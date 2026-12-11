@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T_{j,k}$ be the integer entry in row $j$ and column $k$ of the Riordan array $M^{(2)}(1,1)$. In terms of formal power series,\n$$\ng(x)=\\frac{1}{1-x},\\qquad f(x)=\\frac{x(1+x)}{(1-x)^2},\\qquad\nT_{j,k}=[x^j]\\bigl(g(x)f(x)^k\\bigr).\n$$",
+      "id": "riordan-entry",
+      "lean_fragment": "noncomputable def BarryC32.riordan (m : ℕ) (a b : ℤ) (n k : ℕ) : ℤ :=\n  PowerSeries.coeff n\n    (PowerSeries.invOfUnit (1 - PowerSeries.C a * PowerSeries.X) 1 *\n      (PowerSeries.X * (1 + PowerSeries.C b * PowerSeries.X) *\n        (PowerSeries.invOfUnit (1 - PowerSeries.C a * PowerSeries.X) 1) ^ m) ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $P_j(x)=\\sum_{k=0}^j T_{j,k}x^k$.",
+      "id": "row-polynomial",
+      "lean_fragment": "noncomputable def BarryC32.rowPolynomial (m : ℕ) (a b : ℤ) (n : ℕ) : Polynomial ℤ :=\n  ∑ k ∈ Finset.range (n + 1),\n    Polynomial.C (BarryC32.riordan m a b n k) * Polynomial.X ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 0$, let $M_n=(T_{i,k})_{0\\le i,k\\le n}$ be the leading $(n+1)\\times(n+1)$ block.",
+      "id": "truncation",
+      "lean_fragment": "noncomputable def BarryC32.truncation (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=\n  fun i k => BarryC32.riordan 2 1 1 i k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the matrix $\\widetilde D_n$ of the same size by\n$$\n(\\widetilde D_n)_{i,k}\n=[x^i y^k]\\sum_{j=0}^{n} P_j(x)P_j(y)\n\\qquad (0\\le i,k\\le n).\n$$",
+      "id": "kernel",
+      "lean_fragment": "noncomputable def BarryC32.kernel (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=\n  fun i k =>\n    ((∑ j ∈ Finset.range (n + 1),\n        (BarryC32.rowPolynomial 2 1 1 j).map Polynomial.C *\n          Polynomial.C (BarryC32.rowPolynomial 2 1 1 j)).coeff i).coeff k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All indices start at zero. The parameters are fixed at $m=2$ and $a=b=1$ as in the lead-in on p. 19. The variables $x$ and $y$ are independent formal variables and all coefficients are integers.",
+      "id": "specialization",
+      "lean_fragment": "noncomputable def BarryC32.truncation (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=\n  fun i k => BarryC32.riordan 2 1 1 i k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every integer $n\\ge 0$,\n$$\n\\widetilde D_n=M_n^{\\mathsf T}M_n\n\\qquad\\text{and}\\qquad\n\\det(\\widetilde D_n)=1.\n$$",
+      "id": "matrix-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    BarryC32.kernel n = (BarryC32.truncation n)ᵀ * BarryC32.truncation n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every integer $n\\ge 0$,\n$$\n\\widetilde D_n=M_n^{\\mathsf T}M_n\n\\qquad\\text{and}\\qquad\n\\det(\\widetilde D_n)=1.\n$$",
+      "id": "determinant",
+      "lean_fragment": "  ∀ n : ℕ,\n    BarryC32.kernel n = (BarryC32.truncation n)ᵀ * BarryC32.truncation n ∧\n      (BarryC32.kernel n).det = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-200d69c33a12054f40967898136cd191bd905299",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the Riordan entries, their row polynomials and the kernel coefficients over the integers. At the fixed source parameters it retains both the Gram matrix identity and the determinant value for all nonnegative truncation indices.",
+      "credit": "Paul Barry posed the conjecture in Journal of Integer Sequences 16 (2013), Article 13.5.4, §6, pp. 19–20. The cited TrureTuring theorem at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 is the later formal proof of both assertions.",
+      "motivation": "Barry studies bivariate generating functions formed from the row polynomials of generalized Pascal arrays. This conjecture asks how the coefficients of the sum of row-polynomial products are related to the underlying array.",
+      "statement": "Let $T_{j,k}$ be the integer entry in row $j$ and column $k$ of the Riordan array $M^{(2)}(1,1)$. In terms of formal power series,\n$$\ng(x)=\\frac{1}{1-x},\\qquad f(x)=\\frac{x(1+x)}{(1-x)^2},\\qquad\nT_{j,k}=[x^j]\\bigl(g(x)f(x)^k\\bigr).\n$$\nWrite $P_j(x)=\\sum_{k=0}^j T_{j,k}x^k$. For each integer $n\\ge 0$, let $M_n=(T_{i,k})_{0\\le i,k\\le n}$ be the leading $(n+1)\\times(n+1)$ block. Define the matrix $\\widetilde D_n$ of the same size by\n$$\n(\\widetilde D_n)_{i,k}\n=[x^i y^k]\\sum_{j=0}^{n} P_j(x)P_j(y)\n\\qquad (0\\le i,k\\le n).\n$$\nShow that for every integer $n\\ge 0$,\n$$\n\\widetilde D_n=M_n^{\\mathsf T}M_n\n\\qquad\\text{and}\\qquad\n\\det(\\widetilde D_n)=1.\n$$",
+      "title": "Barry’s Conjecture 32 on the Riordan–Pascal Kernel Determinant"
+    },
+    "zh": {
+      "contribution": "Lean 目标在整数系数下定义 Riordan 阵列元素、行多项式及核的系数。对原文固定参数下的每个非负截断下标，目标同时给出 Gram 矩阵恒等式和行列式的确切值。",
+      "credit": "Paul Barry 在 Journal of Integer Sequences 第 16 卷（2013）文章 13.5.4 第 6 节第 19–20 页提出猜想。所引 TrureTuring 固定提交中的声明给出后来对两项结论的形式化证明。",
+      "motivation": "Barry 研究由广义帕斯卡阵列的行多项式构成的二元生成函数。猜想 32 问这些行多项式乘积之和的系数怎样由原阵列的有限截断表示。",
+      "statement": "设 $T_{j,k}$ 是 Riordan 阵列 $M^{(2)}(1,1)$ 的第 $j$ 行、第 $k$ 列的整数元素。用形式幂级数表示为\n$$\ng(x)=\\frac{1}{1-x},\\qquad f(x)=\\frac{x(1+x)}{(1-x)^2},\\qquad\nT_{j,k}=[x^j]\\bigl(g(x)f(x)^k\\bigr).\n$$\n记 $P_j(x)=\\sum_{k=0}^j T_{j,k}x^k$。对每个非负整数 $n$，取 $M_n=(T_{i,k})_{0\\le i,k\\le n}$ 为阵列左上角的 $(n+1)\\times(n+1)$ 子矩阵。定义同样大小的矩阵 $\\widetilde D_n$，其元素为\n$$\n(\\widetilde D_n)_{i,k}\n=[x^i y^k]\\sum_{j=0}^{n} P_j(x)P_j(y)\n\\qquad (0\\le i,k\\le n).\n$$\n证明对每个非负整数 $n$，均有\n$$\n\\widetilde D_n=M_n^{\\mathsf T}M_n\n\\qquad\\text{且}\\qquad\n\\det(\\widetilde D_n)=1.\n$$",
+      "title": "Barry 关于 Riordan–帕斯卡核矩阵行列式的猜想 32"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-102304-BD13-BarryConjecture32RiordanPascalKernelDeterminant",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the sole row polynomial is one, and both the block and kernel have shape one by one with entry one. Every finite range includes its terminal index.",
+    "correspondence": {
+      "conclusion": "At every nonnegative truncation index, the kernel is the transpose of the leading Riordan block times that block and its determinant is one.",
+      "correspondence": "Lean uses zero-based natural indices, integer coefficients, the same finite sums and successive coefficient maps for x and y. The p. 19 display fixes the bound summation index and specializes the a and b written on p. 20.",
+      "definitions": "The generalized Pascal Riordan pair is defined on p. 1 and its column coefficient rule on p. 3. The polynomials, coefficient kernel and leading block come from pp. 19–20.",
+      "hypotheses": "The parameters m = 2 and a = b = 1 are fixed. Indices start at zero, the coefficients are integers, and the two indeterminates in the generating function are independent.",
+      "reviewer": "site-review-KWv5EpT8WybISRsDrksungvopcHXr3M6dxCBon-pgtk",
+      "scope": "Both assertions of Conjecture 32 are in the target. The preceding Conjecture 31 is the separately located determinant question for the Christoffel–Darboux quotient matrix.",
+      "source_statement": "Conjecture 32 in Barry §6, p. 20, gives a Gram product and states the determinant value. The lead-in at the end of p. 19 gives the kernel sum and its fixed parameters."
+    },
+    "dependencies": "The target imports Mathlib power series inverse, well-known power series and matrix block modules. The definitions use formal coefficient extraction, polynomial maps and integer matrix operations.",
+    "domains": "Natural row and column indices, integer formal power series and polynomials, and integer matrices with each finite axis indexed by Fin (n + 1).",
+    "nonvacuity": "The denominator has unit constant term and both matrix definitions give concrete entries at every size. The two conclusions are universally quantified without an implication premise.",
+    "preparer": "site-publication-200d69c33a12054f40967898136cd191bd905299",
+    "reviewer": "site-review-KWv5EpT8WybISRsDrksungvopcHXr3M6dxCBon-pgtk",
+    "source_sha256": "f435c948b7e757c7ab4d21621f61c624e61e718903df9c6441a72876bf5e278a",
+    "target_digest": "ea1a3dd42ce18b3b4927afc332f22ca2d6cdeb38460762fab839668f65862681"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Barry"
+    ],
+    "locator": "§6, Conjecture 32, printed and PDF p. 20. The last paragraph of p. 19 specifies m = 2 and a = b = 1 and gives the sum with index j.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry proposed both assertions in Conjecture 32. The cited TrureTuring declaration proves both for every nonnegative n, at m = 2 and a = b = 1.\n\nPaul Barry 在猜想 32 中提出两项结论。所引 TrureTuring 声明在 m = 2、a = b = 1 时证明了两项结论，涵盖每个非负整数 n。",
+    "revision": "200d69c33a12054f40967898136cd191bd905299",
+    "sha256": "f435c948b7e757c7ab4d21621f61c624e61e718903df9c6441a72876bf5e278a"
+  },
+  "source_digest": "f435c948b7e757c7ab4d21621f61c624e61e718903df9c6441a72876bf5e278a",
+  "sources": {
+    "README.md": {
+      "sha256": "f435c948b7e757c7ab4d21621f61c624e61e718903df9c6441a72876bf5e278a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.RingTheory.PowerSeries.WellKnown\nimport Mathlib.LinearAlgebra.Matrix.Block\n\nopen Matrix\n\n/-- Riordan entry at row n and column k from pp. 1 and 3. -/\nnoncomputable def BarryC32.riordan (m : ℕ) (a b : ℤ) (n k : ℕ) : ℤ :=\n  PowerSeries.coeff n\n    (PowerSeries.invOfUnit (1 - PowerSeries.C a * PowerSeries.X) 1 *\n      (PowerSeries.X * (1 + PowerSeries.C b * PowerSeries.X) *\n        (PowerSeries.invOfUnit (1 - PowerSeries.C a * PowerSeries.X) 1) ^ m) ^ k)\n\n/-- Row polynomial from p. 19. -/\nnoncomputable def BarryC32.rowPolynomial (m : ℕ) (a b : ℤ) (n : ℕ) : Polynomial ℤ :=\n  ∑ k ∈ Finset.range (n + 1),\n    Polynomial.C (BarryC32.riordan m a b n k) * Polynomial.X ^ k\n\n/-- The first n + 1 rows and columns of the Riordan array at m = 2 and a = b = 1. -/\nnoncomputable def BarryC32.truncation (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=\n  fun i k => BarryC32.riordan 2 1 1 i k\n\n/-- Coefficients of the sum of products of the first n + 1 row polynomials.\nThe nested polynomial uses x as the outer variable and y as the inner variable. -/\nnoncomputable def BarryC32.kernel (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=\n  fun i k =>\n    ((∑ j ∈ Finset.range (n + 1),\n        (BarryC32.rowPolynomial 2 1 1 j).map Polynomial.C *\n          Polynomial.C (BarryC32.rowPolynomial 2 1 1 j)).coeff i).coeff k\n\n/-- Both assertions of Barry's Conjecture 32 on p. 20. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    BarryC32.kernel n = (BarryC32.truncation n)ᵀ * BarryC32.truncation n ∧\n      (BarryC32.kernel n).det = 1\n",
+    "state": "preparing",
+    "target_digest": "ea1a3dd42ce18b3b4927afc332f22ca2d6cdeb38460762fab839668f65862681"
+  },
+  "target_id": "proposition"
+}
